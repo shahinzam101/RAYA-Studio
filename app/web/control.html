@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-app-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0F11">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/raya-mark.svg">
+  <script src="/static/theme-init.js"></script>
+  <link rel="preload" href="/static/assets/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/base.css">
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/shell.css">
+  <link rel="stylesheet" href="/static/live.css">
+  <link rel="stylesheet" href="/static/design.css">
+  <link rel="stylesheet" href="/static/setup.css">
+  <link rel="stylesheet" href="/static/jalali-picker.css">
+  <link rel="stylesheet" href="/static/workspace-views.css">
+  <link rel="stylesheet" href="/static/studio.css">
+  <link rel="stylesheet" href="/static/workbench.css">
+  <title>RAYA Studio Pro — رایا</title>
+  <link rel="stylesheet" href="/static/pro.css"><link rel="stylesheet" href="/static/tablet.css">
+ <link rel="stylesheet" href="/static/present.css">
+ <script type="module" src="/static/tablet.js"></script>
+ <script type="module" src="/static/present.js"></script>
+ <link rel="stylesheet" href="/static/podcast.css">
+ <link rel="stylesheet" href="/static/captions.css">
+<script type="module" src="/static/captions.js"></script>
+<script type="module" src="/static/podcast.js"></script>
+ <script type="module" src="/static/pro.js"></script><script type="module" src="/static/ceremony.js"></script><script type="module" src="/static/dist/app.js"></script>
+<link rel="stylesheet" href="/static/ceremony.css"><link rel="stylesheet" href="/static/slides.css">
+ <link rel="stylesheet" href="/static/stage.css">
+ <script src="/static/gsap.min.js"></script>
+ <link rel="stylesheet" href="/static/faculty.css">
+</head>
+<body class="is-desktop-shell">
+  <div id="raya-shell" class="app-shell">
+    <!-- Custom Frameless Desktop Titlebar (38px) -->
+    <header id="app-titlebar" class="app-titlebar">
+      <div class="titlebar-start">
+        <a id="brand-home" class="titlebar-brand" href="#home">
+          <img src="/static/assets/raya-mark.svg" alt="" width="18" height="18">
+          <span dir="ltr">RAYA Studio Pro</span>
+        </a>
+        <span class="titlebar-brand-sep" aria-hidden="true"></span>
+        <button id="project-switcher" type="button" class="titlebar-project-pill project-pill" title="مدیریت پروژه‌ها و قالب‌ها">
+          <span class="project-pill-dot" aria-hidden="true"></span>
+          <span id="project-switcher-name" class="project-pill-name">پروژهٔ استودیو</span>
+          <span id="project-switcher-badge" class="project-pill-badge">فعال</span>
+        </button>
+      </div>
+
+      <div class="titlebar-center">
+        <button id="palette-trigger" type="button" class="titlebar-search-trigger" title="جست‌وجو یا اجرای فرمان (Ctrl+K)">
+          <span data-icon="search"></span>
+          <span id="palette-trigger-label" class="titlebar-search-label">جست‌وجو یا اجرای فرمان…</span>
+          <kbd class="shortcut" dir="ltr">Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <div class="titlebar-end">
+        <div class="titlebar-end-actions">
+          <span id="title-live-chip" class="titlebar-live-chip">
+            <span class="dot" id="overlay-dot"></span>
+            <span id="title-live-label">آماده</span>
+          </span>
+          <button id="locale-toggle" type="button" class="titlebar-icon-btn mono" title="تغییر زبان رابط کاربری" aria-label="تغییر زبان رابط کاربری">EN</button>
+          <button id="app-theme-toggle" type="button" class="titlebar-icon-btn" data-icon="system" title="تغییر ظاهر نرم‌افزار" aria-label="تغییر ظاهر نرم‌افزار"></button>
+          <button id="clear" class="titlebar-panic-btn danger" type="button" data-icon="stop">
+            <span class="btn-label">مخفی کردن همه</span>
+            <kbd class="shortcut" aria-hidden="true" dir="ltr">Ctrl+Shift+⌫</kbd>
+          </button>
+        </div>
+      </div>
+      <div id="window-controls" class="titlebar-win-controls" dir="ltr" hidden>
+        <button id="win-min" type="button" class="win-btn" aria-label="Minimize"></button>
+        <button id="win-max" type="button" class="win-btn" aria-label="Maximize"></button>
+        <button id="win-close" type="button" class="win-btn win-close" aria-label="Close"></button>
+      </div>
+    </header>
+
+    <!-- Optional Non-Blocking Split-Edit Context Banner -->
+    <div id="editing-banner" class="editing-banner" role="status" hidden>
+      <div class="editing-banner-copy">
+        <span class="editing-banner-dot" aria-hidden="true"></span>
+        <span id="editing-banner-text">در حال ویرایش پروژهٔ دیگری هستید — خروجی زنده همچنان روی پروژهٔ فعال است.</span>
+      </div>
+      <div class="editing-banner-actions">
+        <button id="editing-return-active" type="button" class="quiet">بازگشت به پروژهٔ فعال</button>
+        <button id="editing-activate" type="button" class="primary">فعال‌سازی برای پخش</button>
+      </div>
+    </div>
+
+    <!-- Optional Non-Blocking Local Crash Draft Recovery Banner -->
+    <div id="recovery-banner" class="editing-banner is-recovery" role="status" hidden>
+      <div class="editing-banner-copy">
+        <span class="editing-banner-dot" aria-hidden="true"></span>
+        <span id="recovery-banner-text">یک پیش‌نویس ذخیره‌نشده از نشست قبلی در حافظهٔ محلی موجود است.</span>
+      </div>
+      <div class="editing-banner-actions">
+        <button id="recovery-discard" type="button" class="quiet">نادیده‌گرفتن</button>
+        <button id="recovery-restore" type="button" class="primary">بازیابی پیش‌نویس</button>
+      </div>
+    </div>
+
+    <!-- Main Body: Collapsible Nav Rail + Active Workspace -->
+    <div id="app-body" class="app-body">
+      <nav id="nav-rail" class="nav-rail" aria-label="ناوبری استودیو">
+        <div id="nav-list" class="nav-rail-list"></div>
+        <div class="nav-rail-footer">
+          <button id="rail-toggle" type="button" class="nav-rail-collapse" aria-expanded="true" title="Ctrl+B">
+            <span data-icon="sidebar"></span>
+            <span class="nav-rail-collapse-label">جمع کردن نوار</span>
+            <kbd class="shortcut" dir="ltr">Ctrl+B</kbd>
+          </button>
+        </div>
+      </nav>
+
+      <main class="app-main">
+        <!-- 1. Home Workspace -->
+        <section id="view-home" class="workspace-view ws-scroll" hidden></section>
+
+        <!-- 2. Live Broadcast Workspace -->
+        <section id="view-live" class="workspace-view">
+          <div class="split-layout live-split">
+            <section class="split-pane live-monitor-pane" aria-labelledby="preview-title">
+              <header class="workspace-pane-header">
+                <span class="monitor-icon" data-icon="monitor"></span>
+                <div>
+                  <h2 id="preview-title">مانیتور پیش‌نمایش</h2>
+                  <p id="preview-label">معرفی مجری</p>
+                </div>
+                <span class="monitor-tag"><span></span> <span id="monitor-mode">خصوصی</span></span>
+              </header>
+              <div class="studio-toolbar">
+                <select id="monitor-layout" aria-label="چیدمان مانیتور">
+                  <option value="auto">تطبیقی</option>
+                  <option value="single">تک تصویر</option>
+                  <option value="dual">دو تصویر</option>
+                </select>
+                <button id="studio-focus" type="button" aria-pressed="false">تمرکز</button>
+                <button id="studio-desk" type="button" aria-expanded="true">پنل پخش</button>
+                <button id="ready-take" type="button" class="primary" data-icon="play" hidden><span class="btn-label"></span></button>
+              </div>
+              <div id="live-monitor-slot" class="monitor-screen">
+                <div id="shared-viewfinder" class="viewfinder">
+                  <iframe id="preview" title="پیش‌نمایش مستقل استودیو" src="/preview"></iframe>
+                  <div class="screen-label" dir="ltr">PREVIEW</div>
+                  <div id="design-plane" class="design-plane" hidden>
+                    <div id="design-outline" class="design-outline" tabindex="0" aria-label="جابه‌جایی گرافیک با کلیدهای جهت" hidden>
+                      <span id="design-bounds-name"></span>
+                      <button id="design-resize" type="button" aria-label="تغییر اندازهٔ گرافیک"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="monitor-actions">
+                <span class="monitor-format"><span data-icon="frame"></span><bdi dir="ltr" class="mono">1920 × 1080</bdi><span>16:9</span></span>
+                <div class="button-set">
+                  <button type="button" id="guides" class="text-btn" data-icon="design" aria-pressed="true"><span id="guides-label">راهنما</span></button>
+                  <button type="button" id="test-exit-preview" class="text-btn" data-icon="stop"><span id="test-exit-label">آزمون خروج</span></button>
+                  <button type="button" id="clear-preview" class="text-btn" data-icon="close"><span id="clear-preview-label">پاک‌کردن پیش‌نمایش</span></button>
+                </div>
+              </footer>
+              <div id="activity" class="activity" aria-label="وضعیت خروجی گرافیک">
+                <div class="activity-illustration" data-icon="live"></div>
+                <div class="activity-item"><span id="activity-onair-label">روی خروجی</span><strong id="active">—</strong></div>
+                <div class="activity-item"><span id="activity-queued-label">در صف</span><strong id="queued">—</strong></div>
+                <button id="automation" type="button" class="quiet" data-icon="cycle"><span class="btn-label">ازسرگیری نمایش خودکار</span></button>
+              </div>
+              <div id="live-quick-bar" class="live-quick-bar">
+                <div class="live-quick-head">
+                  <span id="live-quick-title" class="live-quick-title">لایهٔ فعال و دسترسی سریع</span>
+                  <div class="live-quick-links"><button id="quick-speech" type="button" title="Alt + S">زیرنویس و SRT</button>
+                    <button id="live-open-content" type="button" class="text-btn" data-icon="edit"><span id="live-open-content-label">ویرایش محتوا و مهمان‌ها</span></button>
+                    <button id="live-open-graphics" type="button" class="text-btn" data-icon="design"><span id="live-open-graphics-label">چیدمان بوم</span></button>
+                  </div>
+                </div>
+                <div id="live-onair-pills" class="live-onair-pills"></div>
+                <div id="live-hotkey-bar" class="live-hotkey-bar"></div>
+              </div>
+            </section>
+
+            <div id="split-live" class="split-handle" aria-label="تغییر عرض ستون"></div>
+
+            <section id="live-panel" class="split-pane live-desk-pane" aria-labelledby="live-title">
+              <header class="workspace-pane-header">
+                <div>
+                  <h2 id="live-title">گرافیک‌های پخش</h2>
+                  <p id="live-subtitle">پیش‌نمایش، پخش و جمع‌کردن گرافیک‌ها</p>
+                </div>
+                <button id="pro-open" class="primary">جدول اجرا</button><button id="ceremony-open">مراسم</button><span class="operate-status" id="cue-status">آماده‌سازی</span>
+              </header>
+              <div class="quick8"><button data-desk="people">معرفی</button><button data-desk="scores">نتایج</button><button data-desk="movie">ویدیو</button><button data-desk="thanks">تیزر و موسیقی</button></div>
+              <div id="cue-filter-bar" class="cue-filter-bar" role="tablist" aria-label="فیلتر گرافیک‌ها"></div>
+              <div class="split-pane-scroll">
+                <div id="actions" class="actions"></div>
+                <details id="message-desk" class="message-desk" open></details>
+              </div>
+              <div class="operation-footer">
+                <label class="switch-label"><input id="live-badge" type="checkbox"> <span id="live-manual-label">نشان دستی</span> <bdi dir="ltr">LIVE</bdi></label>
+                <span id="live-obs-note" class="fineprint">وضعیت استریم را در OBS بررسی کنید.</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 3. Graphics & Layers Workspace (3-pane NLE layout) -->
+        <section id="view-graphics" class="workspace-view" hidden>
+          <div class="split-layout graphics-split">
+            <aside class="split-pane layers-panel" aria-labelledby="layers-title">
+              <header class="workspace-pane-header">
+                <h2 id="layers-title">لایه‌ها</h2>
+              </header>
+              <label class="layer-search"><span data-icon="search"></span><input id="layer-search" type="search"></label>
+              <div id="layers-list" class="layers-list split-pane-scroll"></div>
+            </aside>
+
+            <div id="split-gfx-layers" class="split-handle layers-splitter" aria-label="تغییر عرض لایه‌ها"></div>
+
+            <section class="split-pane canvas-pane">
+              <div class="canvas-toolbar">
+                <span class="monitor-format"><span data-icon="frame"></span><bdi dir="ltr" class="mono">1920 × 1080</bdi></span>
+                <div class="button-set">
+                  <label class="field inline-field"><span id="design-bg-label">پس‌زمینه</span>
+                    <select id="design-bg-select">
+                      <option value="simulated">صحنه</option>
+                      <option value="checker">شطرنجی</option>
+                      <option value="black">سیاه</option>
+                    </select>
+                  </label>
+                  <label class="switch-label"><input id="design-safe-area" type="checkbox" checked> <span id="design-safe-label">حاشیهٔ امن</span></label>
+                </div>
+              </div>
+              <div id="graphics-canvas-slot" class="canvas-stage" dir="ltr"></div>
+              <footer class="artboard-tools">
+                <button id="canvas-expand" type="button" aria-pressed="false" data-icon="frame"><span></span></button>
+                <div class="button-set" id="motion-tests"></div>
+                <select id="canvas-zoom" class="mono" dir="ltr">
+                  <option value="1">Fit</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option>
+                </select>
+              </footer>
+            </section>
+
+            <div id="split-gfx-inspector" class="split-handle" aria-label="تغییر عرض بازرس"></div>
+
+            <section id="design-panel" class="split-pane inspector" aria-labelledby="inspector-title">
+              <header class="workspace-pane-header">
+                <div>
+                  <h2 id="inspector-title">بازرس چیدمان</h2>
+                  <p id="inspector-sub">عنصر را روی بوم بکشید یا مقدار دقیق را وارد کنید.</p>
+                </div>
+                <button id="design-edit-content" type="button" class="quiet" data-icon="edit"><span id="design-edit-content-label">ویرایش محتوا</span></button>
+              </header>
+              <div id="inspector-controls" class="inspector-controls split-pane-scroll">
+                <label class="field"><span id="design-module-label">گرافیک</span> <select id="design-module"></select></label>
+                <label class="field" id="design-item-field" hidden><span id="design-item-label">گزینهٔ پیش‌نمایش</span><select id="design-item"></select></label>
+                <label class="field" id="design-target-field" hidden><span id="design-target-label">عنصر صحنه</span> <select id="design-target"></select></label>
+                <label class="field" id="design-lockup-field" hidden><span id="design-lockup-label">ترکیب دو لوگو</span>
+                  <select id="design-lockup">
+                    <option value="">انتخاب چیدمان</option>
+                    <option value="balanced">ترکیب اصلی صحنه</option>
+                    <option value="left">گوشهٔ بالا چپ</option>
+                    <option value="right">گوشهٔ بالا راست</option>
+                    <option value="split">دو گوشهٔ بالا (جدا)</option>
+                  </select>
+                </label>
+                <label class="field"><span id="design-anchor-label">لنگر و تراز</span> <select id="design-anchor"></select></label>
+                <div id="anchor-grid" role="group" dir="ltr"></div>
+                <div class="coordinate-fields" dir="ltr">
+                  <label class="field">X <input id="design-x" type="number" min="0" max="1920" step="1" class="mono"></label>
+                  <label class="field">Y <input id="design-y" type="number" min="0" max="1080" step="1" class="mono"></label>
+                </div>
+                <label class="field"><span id="design-scale-label">مقیاس و تعادل بصری</span>
+                  <span class="range-pair" dir="ltr"><input id="design-scale" type="range" min=".4" max="2" step=".01"><input id="design-scale-value" type="number" min=".4" max="2" step=".01" class="mono" aria-label="Scale"></span>
+                </label>
+                <label class="field" id="design-variant-field" hidden><span id="design-variant-label">نسخهٔ لوگوی اصلی</span> <select id="design-variant"></select></label>
+                <label class="field" id="design-spacing-field" hidden><span id="design-spacing-label">فاصلهٔ لوگوها در چیدمان اصلی</span> <input id="design-spacing" type="number" min="0" max="130" step="1" class="mono"></label>
+                <label class="field" id="design-opacity-field" hidden><span id="design-opacity-label">شفافیت</span>
+                  <span class="range-pair" dir="ltr"><input id="design-opacity" type="range" min=".1" max="1" step=".01"><span id="design-opacity-value" class="range-readout num">100%</span></span>
+                </label>
+                <label class="switch-label" id="design-logo-visible-field" hidden><input id="design-logo-visible" type="checkbox"> <span id="design-logo-visible-label">نمایش این لوگو</span></label>
+                <div class="button-set design-options">
+                  <label class="switch-label"><input id="design-snap" type="checkbox" checked> <span id="design-snap-label">چفت‌شدن به راهنما</span></label>
+                  <label class="switch-label" id="design-layer-field"><input id="design-layer" type="checkbox"> <span id="design-layer-label">پیش‌نمایش با لوگو</span></label>
+                </div>
+                <div class="button-set">
+                  <button type="button" id="design-replay" data-icon="play"><span class="btn-label">آزمون حرکت</span></button>
+                  <button type="button" id="design-exit" data-icon="stop"><span class="btn-label">آزمون خروج</span></button>
+                  <button type="button" id="design-playlist" data-icon="cycle" hidden><span class="btn-label">پیش‌نمایش چرخشی حامیان</span></button>
+                  <button type="button" id="design-reset" class="text-btn" data-icon="reset"><span class="btn-label">جای پیش‌فرض</span></button>
+                  <button type="button" id="design-reset-logos" class="text-btn" data-icon="reset" hidden><span class="btn-label">تراز و شفافیت پیش‌فرض لوگوها</span></button>
+                </div>
+              </div>
+              <footer class="inspector-footer">
+                <p id="layout-status">تغییرات روی بوم خصوصی نمایش داده می‌شوند.</p>
+                <button type="button" id="layout-save" class="primary" data-icon="check" disabled><span class="btn-label">اعمال چیدمان پخش</span></button>
+              </footer>
+            </section>
+          </div>
+        </section>
+
+        <!-- 4. Projects Workspace -->
+        <section id="view-projects" class="workspace-view ws-scroll" hidden></section>
+
+        <!-- 5. Media & Assets Workspace -->
+        <section id="view-media" class="workspace-view ws-fill" hidden></section>
+
+        <!-- 6. Outputs & Integrations Workspace -->
+        <section id="view-outputs" class="workspace-view ws-scroll" hidden></section>
+
+        <!-- 7. Settings Workspace -->
+        <section id="view-settings" class="workspace-view ws-fill" hidden>
+          <header class="ws-header ws-header-pad">
+            <div>
+              <h1 id="settings-title">تنظیمات استودیو</h1>
+              <p id="settings-subtitle">ظاهر، زبان، محتوای پروژه، ذخیره‌سازی و عیب‌یابی</p>
+            </div>
+          </header>
+          <div class="settings-layout">
+            <nav id="settings-nav" class="settings-nav" aria-label="بخش‌های تنظیمات"></nav>
+            <div id="settings-content" class="settings-content">
+              <div id="settings-sec-appearance" class="settings-group">
+                <div class="settings-group-head"><h2 id="app-theme-heading">ظاهر نرم‌افزار RAYA</h2></div>
+                <div class="settings-panel-inner">
+                  <p id="app-theme-hint" class="app-theme-hint">ظاهر نرم‌افزار مستقل از تم پخش پروژه است و روی خروجی OBS اثری ندارد.</p>
+                  <div id="app-theme-options" class="app-theme-options" role="group" aria-label="App Theme"></div>
+                  <div id="theme-options" class="theme-options" role="group" hidden></div>
+                  <div class="quick8"><button data-desk="people">تنظیم معرفی پروژهٔ فعال</button><button data-desk="thanks" data-sound="1">موسیقی مراسم</button></div>
+                  <h3 id="language-heading">زبان رابط کاربری</h3>
+                  <div id="locale-options" class="app-theme-options" role="group" aria-label="Language"></div>
+                  <label class="switch-label"><input id="reduced-motion-toggle" type="checkbox"> <span id="reduced-motion-label">کاهش انیمیشن‌های رابط</span></label>
+                </div>
+              </div>
+
+              <div id="settings-sec-broadcast" class="settings-group" hidden>
+                <div class="settings-group-head config-head">
+                  <div>
+                    <h2 id="config-title">محتوا و پیش‌تنظیم‌ها</h2>
+                    <p id="save-status">در انتظار تنظیمات سرور</p>
+                  </div>
+                  <div class="button-set">
+                    <button id="export" type="button" data-icon="download"><span class="btn-label">خروجی تنظیمات</span></button>
+                    <label class="file-button" data-icon="upload"><span id="import-label-text">ورود تنظیمات</span> <input id="import" type="file" accept=".json,application/json"></label>
+                    <button id="restore" type="button"><span class="btn-label">پیش‌فرض‌ها</span></button>
+                    <button id="reload-config" type="button" hidden><span class="btn-label">بارگذاری آخرین تنظیمات</span></button>
+                    <button id="save" type="button" class="primary" data-icon="check" disabled><span class="btn-label">ذخیرهٔ تغییرات</span></button>
+                  </div>
+                </div>
+                <div id="editors-toolbar" class="editors-toolbar"></div>
+                <p id="settings-empty" class="empty-search" hidden></p>
+                <div id="editors" class="config"></div>
+              </div>
+
+              <div id="settings-sec-storage" class="settings-group settings-panel-inner" hidden></div>
+              <div id="settings-sec-autosave" class="settings-group settings-panel-inner" hidden></div>
+              <div id="settings-sec-diagnostics" class="settings-group settings-panel-inner" hidden></div>
+
+              <div id="settings-sec-about" class="settings-group" hidden>
+                <div class="settings-group-head"><h2 id="about-heading" dir="ltr">RAYA Studio · رایا</h2></div>
+                <div class="settings-panel-inner">
+                  <p id="about-tagline" dir="ltr" class="raya-about">Your creative companion.</p>
+                  <div id="about-meta-list" class="ws-kv-list"></div>
+                  <div class="button-set">
+                    <button id="about-open-overlay" type="button" class="quiet" data-icon="external"><span id="about-open-overlay-label">OBS /overlay</span></button>
+                    <button id="shutdown" type="button" class="danger" data-icon="power"><span id="shutdown-label">خاموش کردن برنامه</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Compact Operational Status Bar (26px) -->
+    <footer class="app-statusbar" aria-label="وضعیت استودیو">
+      <div class="statusbar-group">
+        <span class="statusbar-item sb-item-host"><span id="sb-server-dot" class="statusbar-dot"></span><bdi id="sb-host" class="mono" dir="ltr">127.0.0.1:18765</bdi></span>
+        <span class="statusbar-sep sb-sep-host"></span>
+        <span id="sb-ws" class="statusbar-item sb-item-ws">WS</span>
+        <span class="statusbar-sep sb-sep-obs"></span>
+        <span id="sb-obs" class="statusbar-item num sb-item-obs"><bdi dir="ltr">OBS: 0</bdi></span>
+        <span class="statusbar-sep sb-sep-save"></span>
+        <span id="sb-save" class="statusbar-item sb-item-save">Saved</span>
+      </div>
+      <div class="statusbar-group">
+        <span id="sb-alert" class="statusbar-item badge badge-warning" hidden></span>
+        <span class="statusbar-item mono sb-item-res" dir="ltr">1920×1080</span>
+        <span class="statusbar-sep sb-sep-pgm"></span>
+        <span id="sb-pgm" class="statusbar-item sb-item-pgm"><bdi dir="ltr">PGM:</bdi> <bdi dir="auto">—</bdi></span>
+        <span class="statusbar-sep sb-sep-ver"></span>
+        <span id="sb-version" class="statusbar-item mono sb-item-version" dir="ltr">v0.5.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Quick Projects & Profiles Modal Dialog -->
+  <dialog id="projects-dialog" class="projects-dialog" aria-labelledby="projects-dialog-title">
+    <header class="projects-head">
+      <div>
+        <h2 id="projects-dialog-title">مدیریت پروژه‌ها و قالب‌ها</h2>
+        <p>پروژهٔ ویرایش را بدون تغییر خروجی زنده عوض کنید یا از یک قالب پروژهٔ تازه بسازید.</p>
+      </div>
+      <button id="projects-close" type="button" class="text-btn" data-icon="close" aria-label="بستن">بستن</button>
+    </header>
+    <div class="projects-body">
+      <section class="projects-section" aria-labelledby="projects-list-heading">
+        <div class="projects-section-head">
+          <h3 id="projects-list-heading">پروژه‌های استودیو</h3>
+          <div class="button-set">
+            <label class="switch-label"><input id="projects-show-archived" type="checkbox"> نمایش بایگانی‌شده‌ها</label>
+            <label class="file-button" data-icon="upload">ورود پروژه (JSON / ZIP)<input id="project-import-input" type="file" accept=".json,.zip,application/json,application/zip"></label>
+          </div>
+        </div>
+        <div id="projects-list" class="projects-list"></div>
+      </section>
+      <section class="projects-section" aria-labelledby="profiles-heading">
+        <div class="projects-section-head">
+          <h3 id="profiles-heading">ساخت پروژهٔ جدید از قالب</h3>
+        </div>
+        <div class="profile-create-row">
+          <label class="field">نام پروژهٔ جدید<input id="project-create-name" type="text" maxlength="120" placeholder="مثلاً: رویداد فناوری پاییز"></label>
+          <label class="field">قالب پایه<select id="project-create-profile"></select></label>
+          <button id="project-create-btn" type="button" class="primary" data-icon="plus">ساخت پروژه</button>
+        </div>
+        <div id="profiles-list" class="profile-grid"></div>
+      </section>
+      <section class="projects-section" aria-labelledby="profile-save-heading">
+        <div class="projects-section-head">
+          <h3 id="profile-save-heading">ذخیرهٔ پروژهٔ فعلی به‌عنوان قالب قابل استفادهٔ مجدد</h3>
+        </div>
+        <div class="profile-save-form">
+          <label class="field">نام قالب<input id="profile-save-name" type="text" maxlength="80" placeholder="مثلاً: قالب همایش دانشگاه"></label>
+          <label class="field">توضیح کوتاه (اختیاری)<input id="profile-save-desc" type="text" maxlength="160" placeholder="شامل رنگ‌بندی، لوگوها و چیدمان"></label>
+          <button id="profile-save-btn" type="button" data-icon="stack">ذخیره به‌عنوان قالب</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="confirm">
+    <h2 id="confirm-heading"></h2>
+    <p id="confirm-body"></p>
+    <div class="button-set">
+      <button value="cancel" type="button" autofocus>لغو</button>
+      <button value="yes" type="button" class="primary">تأیید</button>
+    </div>
+  </dialog>
+  <output id="message" aria-live="polite" hidden></output>
+</body>
+</html>

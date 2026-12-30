@@ -1,0 +1,11 @@
+TinyASR WebAssembly and Persian model (fa.tzf)
+https://github.com/dkaraush/tinyasr
+https://dkaraush.github.io/tinyasr/web/tinyasr.wasm
+https://dkaraush.github.io/tinyasr/models/fa.tzf.gz
+Distributed unmodified. See TinyASR.txt (Apache License 2.0).
+The streaming adapter in web/asr/worker.js is based on the TinyASR web demo, adapted for single-worker Persian streaming and local assets.
+
+Silero VAD (silero_vad.onnx) distributed with TinyASR
+https://dkaraush.github.io/tinyasr/models/silero_vad.onnx.gz
+See Silero.txt.
+Upstream revision c2e03f26442ab2e4b9e14c3919a85eede2f86d84. Compressed models stored locally as web/asr/fa.tzf and web/asr/vad.model.

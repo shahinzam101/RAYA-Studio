@@ -1,0 +1,70 @@
+#ceremony{width:min(1100px,97vw);max-width:97vw;max-height:95vh;overflow:hidden;padding:0;background:var(--bg-app);color:var(--text-primary);border:1px solid var(--border-default);border-radius:16px}
+#ceremony[open]{display:flex;flex-direction:column}
+#ceremony::backdrop{background:#030611ba}
+#ceremony [hidden]{display:none!important}
+#ceremony :is(header,footer,nav,#swatches){display:flex;gap:8px;align-items:center}
+#ceremony :is(header,footer){padding:13px 18px;background:var(--bg-surface);flex:none}
+#ceremony :is(header,footer) span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+#ceremony main{display:grid;grid-template-columns: minmax(330px,39%) 1fr;min-height:0;overflow:auto}
+#ceremony :is(section,aside){display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;overflow:auto}
+#ceremony section{background:var(--bg-surface)}
+#ceremony :is(#movie,#scores,#thanks){display:grid;gap:13px}
+#ceremony label{font-size:13px;line-height:2;color:var(--text-muted);min-width:0}
+#ceremony :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;min-width:0}
+#ceremony .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ceremony button{min-height:37px;justify-content:center}
+#ceremony :is(.cut,footer span){color:#f77686}
+#ceremony nav button{flex:1}
+#ceremony nav [aria-pressed=true]{color:var(--accent-text);background:var(--accent-soft);border-color:var(--accent-border)}
+#ceremony #swatches button{min-height:20px;flex:1;padding:0;border-radius:6px}
+#ceremony #swatches button:hover{outline:2px solid currentColor}
+#ceremony :is(iframe,video){width:100%;height:auto;aspect-ratio:16/9;background:#050609;border-radius:10px;border:1px solid var(--border-default);flex:none}
+#ceremony article{padding:14px;background:var(--bg-surface);border-radius:10px}
+#ceremony p,#ceremony small,#caption6{color:var(--text-muted);font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+#ceremony #feedback{color:var(--accent-text)}
+#ceremony hr{width:100%;border:0;border-top:1px solid var(--border-default)}
+@media(max-width:790px){#ceremony main{display:block}#ceremony :is(section,aside){overflow:visible}#ceremony header strong{display:none}}
+#ceremony #people,#ceremony #deck7{display:grid;gap:10px}
+#ceremony nav{flex-wrap:wrap}
+#ceremony #duck7[aria-pressed=true]{color:var(--accent-text);background:var(--accent-soft)}
+#ceremony #deck7{border:1px solid var(--border-default)}
+#ceremony #deck7 strong{font-size:14px}
+#ceremony #people .duo label{min-width:0}
+.quick8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 12px;background:var(--bg-surface);border-bottom:1px solid var(--border-default)}
+.quick8 button{padding-inline:4px;justify-content:center;min-height:34px;color:var(--accent-text);background:var(--accent-soft);font-weight:620}
+#settings-sec-appearance .quick8{grid-template-columns:repeat(2,1fr);margin-block:14px}
+#ceremony #audio-settings{padding:9px 12px;background:var(--bg-well);border-radius:8px}
+#ceremony .source-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+#ceremony #audition{width:100%;height:38px}
+#ceremony #audio-settings summary{font-weight:600;cursor:pointer}
+#ceremony #pick-film{border:1px dashed var(--accent-border);background:var(--accent-soft);color:var(--accent-text);min-height:54px}
+#ceremony button:disabled{opacity:.5}
+#ceremony #feedback:not(:empty){position:sticky;bottom:0;padding:8px;background:var(--bg-surface);border-radius:8px}
+
+#ceremony .source-row:has(input){grid-template-columns:minmax(0,1fr) 64px auto}
+#ceremony #deck7:has(#audio-settings[open]){order:-1}
+#ceremony #deck7 [data-track]{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-text)}
+#ceremony .direct8{display:flex;align-items:center;gap:6px;border:1px solid var(--border-default);padding:3px 8px;border-radius:6px;white-space:nowrap;cursor:pointer}
+#ceremony .direct8:has(:checked){background:#571c28;color:#ffc6cb;border-color:#cc485e}
+#ceremony .direct8:has(:checked)::after{content:" • بدون تأیید"}
+@media(max-width:680px){#ceremony .direct8:has(:checked)::after{content:none}}
+
+#bank9{background:var(--bg-well);padding:10px;border-radius:10px}
+#bank9 summary{font-weight:620;cursor:pointer}
+#bank9[open]>*+*{margin-top:9px}
+#bank9 canvas,#bank9 meter,#bank9 select,#bank9 #mic9{display:block;width:100%}
+#bank9 .trim9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#bank9 .trim9 input{display:block;width:100%;min-width:0;direction:ltr}
+#bank9 .trim9 label{display:block;font-size:12px}
+#bank9 small{display:block;line-height:1.75;color:var(--text-secondary)}
+#ceremony #deck7:has(#bank9[open]){order:-1}
+
+#ceremony #festival14{display:grid;gap:12px}
+#ceremony #modes14{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#ceremony #modes14 button{display:grid;gap:3px;padding:12px 4px;color:#d9ecff;background:#152b51;border:1px solid #536a98}
+#ceremony #modes14 button:nth-child(2){color:#9dfde6;background:#0d394d}
+#ceremony #modes14 button:nth-child(3){color:#ffdc97;background:#482843}
+#ceremony #modes14 button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+#ceremony #modes14 small{color:inherit;opacity:.82}
+#ceremony #manual14 summary{cursor:pointer;padding:8px 0;color:var(--text-secondary)}
+#ceremony #manual14[open]>:not(summary){margin-block:6px;width:100%}

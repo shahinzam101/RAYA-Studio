@@ -1,0 +1,113 @@
+.placement[data-graphic="message"] {
+  width: var(--message-width);
+  max-width: calc((1920px - 2 * var(--safe)) / var(--scale, 1));
+  z-index: 9;
+}
+.message-overlay {
+  --message-paper: #181b2b;
+  --message-ink: #f9f0e9;
+  --message-dim: #e7cbbb;
+  --message-rule: #eed3ef47;
+  isolation: isolate;
+  width: 100%;
+  color: var(--message-ink);
+}
+.message-overlay[data-theme="light"] {
+  --message-paper: #fcf4e8;
+  --message-ink: #23253c;
+  --message-dim: #6b4236;
+  --message-rule: #52364b29;
+}
+.message-overlay[data-theme="event"] {
+  --message-paper: var(--navy, #161b26);
+  --message-ink: var(--white, #f7f8fa);
+  --message-dim: rgba(var(--white-rgb, 247, 248, 250), 0.8);
+  --message-rule: rgba(var(--white-rgb, 247, 248, 250), 0.24);
+}
+#stage[data-brand="i2p"] .message-overlay[data-theme="event"] {
+  --message-paper: #34304b;
+  --message-ink: #fff3e7;
+  --message-dim: #ffd3b3;
+  --message-rule: #ffe8d143;
+}
+.message-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(104deg, transparent 70%, rgba(var(--orange-rgb, 57, 120, 246), 0.14)), var(--message-paper);
+  opacity: var(--message-alpha);
+  border-radius: var(--message-radius);
+  box-shadow: 0 10px 24px #0e102742;
+}
+#stage[data-brand="i2p"] .message-paper {
+  background: linear-gradient(104deg, transparent 70%, #9f78aa20), var(--message-paper);
+}
+.message-overlay[data-border="outline"] .message-paper { border: 1px solid var(--message-rule); }
+.message-overlay[data-border="edge"] .message-paper::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  inset-block: 17%;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  border-radius: 4px;
+  background: var(--message-key);
+}
+.message-body {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  min-width: 0;
+  padding: var(--message-pad) calc(var(--message-pad) + 10px);
+}
+.message-identity {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: .56em;
+  font-weight: 720;
+  line-height: 1.4;
+  color: var(--message-dim);
+}
+.message-identity svg,
+.message-identity .social-symbol { width: 26px; height: 26px; flex-basis: 26px; color: var(--message-key); }
+.message-identity .social-symbol { background-color: currentColor; }
+.message-overlay:not([data-border="none"]) .message-identity {
+  border-inline-end: 1px solid var(--message-rule);
+  padding-inline-end: 18px;
+}
+.message-rail { flex: 1; min-width: 0; overflow: hidden; }
+.message-copy {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  text-align: var(--message-align);
+  font-weight: 650;
+  line-height: 1.46;
+}
+.message-copy bdi { unicode-bidi: isolate; }
+.message-overlay[data-lines="1"] .message-copy,
+.message-overlay[data-mode="crawl"] .message-copy { -webkit-line-clamp: 1; white-space: nowrap; text-overflow: ellipsis; }
+.message-overlay[data-lines="3"] .message-copy { -webkit-line-clamp: 3; font-size: .92em; }
+.message-overlay[data-lines="4"] .message-copy { -webkit-line-clamp: 4; font-size: .85em; line-height: 1.46; }
+.message-overlay[data-lines="5"] .message-copy { -webkit-line-clamp: 5; font-size: .82em; line-height: 1.43; }
+.message-overlay[data-lines="6"] .message-copy { -webkit-line-clamp: 6; font-size: .80em; line-height: 1.42; }
+.message-overlay[data-mode="crawl"] .message-copy { display: block; width: max-content; max-width: 100%; }
+.message-overlay.is-crawling .message-copy { max-width: none; overflow: visible; text-align: start; }
+.message-overlay[data-mode="highlight"] .message-body,
+.message-overlay[data-mode="popup"] .message-body { display: grid; gap: 8px; }
+.message-overlay[data-mode="highlight"] .message-identity,
+.message-overlay[data-mode="popup"] .message-identity { border: 0; padding: 0; }
+.message-overlay[data-mode="highlight"] .message-paper {
+  background: radial-gradient(ellipse at 93% -35%, rgba(var(--orange-rgb, 57, 120, 246), 0.26), transparent 76%), var(--message-paper);
+}
+#stage[data-brand="i2p"] .message-overlay[data-mode="highlight"] .message-paper {
+  background: radial-gradient(ellipse at 93% -35%, #b98caa44, transparent 76%), var(--message-paper);
+}
+.message-overlay[data-mode="popup"] .message-body { gap: 5px; }
+.message-overlay[data-mode="popup"] .message-copy { font-size: .9em; }

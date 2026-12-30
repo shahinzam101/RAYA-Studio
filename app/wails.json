@@ -1,0 +1,21 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "RAYA Studio",
+  "outputfilename": "RAYA-Studio",
+  "frontend:dir": ".",
+  "frontend:install": "npm ci",
+  "frontend:build": "npm run build:ui",
+  "frontend:dev:watcher": "",
+  "frontend:dev:serverUrl": "http://127.0.0.1:18765/control",
+  "wailsjsdir": "./web/_ts/wailsjs",
+  "info": {
+    "companyName": "RAYA Studio",
+    "productName": "RAYA Studio",
+    "productVersion": "0.19.2",
+    "copyright": "Copyright (c) 2026 RAYA Studio",
+    "comments": "Your creative companion."
+  },
+  "author": {
+    "name": "RAYA Studio"
+  }
+}

@@ -1,0 +1,43 @@
+name: پیشنهاد قابلیت / Feature Request
+description: ایده یا قابلیت جدید برای بهبود رایا استودیو
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        خوشحال می‌شویم ایده‌های شما برای بهتر شدن **RAYA Studio | رایا** را بشنویم!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: حوزهٔ مرتبط / Area
+      options:
+        - پخش زنده و گرافیک (Live Graphics)
+        - استودیو پادکست (Podcast Studio)
+        - زیرنویس و پردازش گفتار (Captions / ASR)
+        - همگام‌سازی OBS (OBS Integration)
+        - ارائه، داوری و تله‌پرامپتر (Present / Teleprompter)
+        - رابط کاربری و تجربهٔ اپراتور (UI / UX)
+        - سایر (Other)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: چه نیاز یا مشکلی را در استودیو حل می‌کند؟ / Problem
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: پیشنهاد شما چیست؟ / Proposed Solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: توضیحات تکمیلی یا نمونه / Additional Context

@@ -1,0 +1,18 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رایا • نمایشگر مجری</title><link rel="stylesheet" href="/static/base.css"><style>
+body{background:#070b13;color:#fcfdff;padding:3vw 5vw;margin:0;font:600 clamp(20px,3vw,54px)/1.8 Vazirmatn;overflow:auto}
+header,footer{display:flex;align-items:center;gap:24px;color:#7dedda;font-size:.7em}
+header{border-bottom:1px solid #343949;padding-bottom:.5em}
+output{margin-inline-start:auto;font-size:1.6em;font-variant-numeric:tabular-nums}
+article{white-space:pre-line;overflow-wrap:anywhere;line-height:1.9;max-height:53vh;overflow:auto;scrollbar-width:thin}
+#director:not(:empty){background:#ffc870;color:#091422;padding:8px 26px;border-radius:14px;font-size:.9em;margin:20px 0}
+footer{color:#bec6db;margin-top:1.2em}
+button{color:white;background:#1f293b;border:0;border-radius:8px;font:inherit;padding:5px 16px}
+#next{flex:1}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:2.5vh 5vw}
+article{flex:1;min-height:110px;max-height:none;white-space:pre-wrap;scrollbar-width:thin}
+header,footer{gap:12px;flex-shrink:0}
+#label,#next,#director{overflow-wrap:anywhere}
+#director:not(:empty){margin:12px 0;max-height:30vh;overflow:auto}
+button{min-height:44px}
+@media(max-width:680px){footer{flex-wrap:wrap;gap:8px}#next{flex-basis:100%}button{flex:auto;padding-inline:8px}}
+</style><header><span id="label">در انتظار برنامه</span><output id="time" dir="ltr"></output></header><div id="director"></div><article id="script"></article><footer><span id="next"></span><button id="smaller">−</button><button id="bigger">+</button><button id="scroll">حرکت</button><button id="full">تمام صفحه</button></footer><script type="module" src="/static/prompt.js"></script></html>

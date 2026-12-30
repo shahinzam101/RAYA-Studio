@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs>
+ <linearGradient id="rim" x1="0" x2=".95" y1="0" y2=".84"><stop stop-color="#ff9849"/><stop offset=".23" stop-color="#fffbd9"/><stop offset=".4" stop-color="#ff9849"/><stop offset=".56" stop-color="#772969"/><stop offset=".75" stop-color="#ffdd8e"/><stop offset="1" stop-color="#c6454b"/></linearGradient>
+ <linearGradient id="sky" x1=".2" y1="0" x2=".92" y2=".94"><stop stop-color="#fffbd9"/><stop offset=".46" stop-color="#ffdd8e"/><stop offset="1" stop-color="#ff9849"/></linearGradient>
+ </defs><path d="M57 82A79 79 0 1 1 48 158" fill="none" stroke="url(#rim)" stroke-width="40"/>
+ <path d="M57 78A79 79 0 1 1 48 153" fill="none" stroke="url(#sky)" stroke-width="26"/>
+ <path d="m18 27 2 88 87-15Z" fill="url(#sky)" stroke="#fff5c3" stroke-width="3" stroke-linejoin="round"/>
+ <path d="m20 115 33-55 54 40" fill="#f17443"/>
+ <path d="M120 73Q127 113 164 120Q127 127 120 167Q113 127 76 120Q113 113 120 73" fill="#fff7c0"/>
+ <path d="m120 73 1 48 43-1-42 6-2 41" fill="#ffb867"/></svg>

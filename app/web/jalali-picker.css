@@ -1,0 +1,220 @@
+/* Persian Jalali Date & Time Picker — Flat Elevated Popover (Zero Blur, CEF 103 Safe) */
+.jalali-field {
+  min-width: 0;
+}
+
+.jalali-trigger {
+  width: 100%;
+  justify-content: space-between;
+  min-height: var(--ctrl-md);
+  padding: 4px 9px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.jalali-trigger:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+.jalali-trigger.is-empty .jalali-trigger-text {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.jalali-trigger-icon {
+  display: inline-flex;
+  color: var(--accent-text);
+  flex: 0 0 auto;
+}
+.jalali-trigger-icon .ico {
+  width: 14px;
+  height: 14px;
+}
+.jalali-trigger-text {
+  flex: 1;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.jalali-trigger-caret {
+  color: var(--text-muted);
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+
+.jalali-popover {
+  position: fixed;
+  z-index: var(--z-popover);
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+}
+
+.jalali-head {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  gap: 6px;
+  align-items: center;
+}
+.jalali-nav {
+  min-height: var(--ctrl-sm);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-well);
+  border-color: var(--border-default);
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1;
+}
+.jalali-selects {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 6px;
+}
+.jalali-selects select {
+  min-height: var(--ctrl-sm);
+  padding: 2px 6px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.jalali-weekdays,
+.jalali-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+.jalali-weekdays span {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: 3px;
+}
+
+.jalali-day {
+  min-height: 30px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.jalali-day:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-default);
+}
+.jalali-day.is-past {
+  color: var(--text-muted);
+}
+.jalali-day.is-today {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.jalali-day.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.jalali-time {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+.jalali-time-label {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.jalali-time-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+}
+.jalali-stepper {
+  display: grid;
+  grid-template-columns: 26px 46px 26px;
+  gap: 3px;
+  align-items: center;
+  direction: ltr;
+}
+.jalali-step {
+  min-height: 26px;
+  padding: 0;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  background: var(--bg-well);
+  border-color: var(--border-default);
+  box-shadow: none;
+}
+.jalali-num {
+  min-height: 26px;
+  padding: 2px 4px;
+  text-align: center;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-family: var(--font-mono);
+}
+.jalali-colon {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.jalali-quick-mins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  direction: ltr;
+}
+.jalali-pill {
+  min-height: var(--ctrl-xs);
+  padding: 2px 4px;
+  font-size: var(--text-2xs);
+  border-radius: var(--radius-xs);
+  background: var(--bg-well);
+  border-color: var(--border-default);
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.jalali-pill[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.jalali-foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-top: 6px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+.jalali-done {
+  min-height: 26px;
+  padding: 2px 6px;
+  font-size: var(--text-2xs);
+  border-radius: var(--radius-xs);
+}

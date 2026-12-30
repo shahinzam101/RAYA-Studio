@@ -1,0 +1,36 @@
+# Normalize line endings across platforms while preserving Windows scripts
+* text=auto
+
+# Windows scripts and installer files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+*.rc text eol=crlf
+
+# Source, config, and docs
+*.go text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.wasm binary
+*.tzf binary
+*.model binary

@@ -1,0 +1,8 @@
+.raya-frame{position:absolute;inset:0;overflow:hidden;pointer-events:none;direction:ltr}
+.raya-surface{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:center;overflow:hidden;isolation:isolate}
+#present-output{position:fixed;inset:0;pointer-events:none;z-index:10000}
+#present-output .raya-page{transform:var(--placement);transform-origin:center;transition:transform .38s cubic-bezier(.22,.7,.21,1);position:absolute;inset:0;overflow:hidden}
+#present-output[data-black=true]{background:black}
+#present-output[data-black=true] .raya-frame{visibility:hidden}
+body.raya-clean,body.raya-clean *{cursor:none}
+body.raya-clean{pointer-events:auto}

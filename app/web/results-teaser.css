@@ -1,0 +1,287 @@
+/* RAYA Studio — Live Results Announcement Teaser with Countdown (1920x1080)
+ * Multi-hue festival aurora, architectural dot-grid, orbital geometry, elevated countdown capsule,
+ * 3-step host-first broadcast rundown, and 11-faculty joyful color wave (CEF-103 safe).
+ */
+
+.slate[data-mood="results-teaser"] {
+  --rt-bg-a: #0a1020;
+  --rt-bg-b: #141933;
+  --rt-coral: #ff7849;
+  --rt-gold: #fbbf24;
+  --rt-cyan: #06b6d4;
+  --rt-violet: #8b5cf6;
+  --rt-emerald: #10b981;
+  --rt-rose: #ec4899;
+  --rt-surface: rgba(16, 22, 40, 0.78);
+  --rt-border: rgba(255, 255, 255, 0.13);
+  --rt-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  background: linear-gradient(135deg, var(--rt-bg-a) 0%, var(--rt-bg-b) 100%);
+}
+
+.slate[data-mood="results-teaser"]:not([data-theme="dark"]):not([data-theme="atmosphere"]):not(.dark-ground) {
+  --rt-bg-a: #fcf9f4;
+  --rt-bg-b: #f1f5fd;
+  --rt-surface: rgba(255, 255, 255, 0.88);
+  --rt-border: rgba(24, 30, 48, 0.12);
+  background: linear-gradient(135deg, var(--rt-bg-a) 0%, var(--rt-bg-b) 100%);
+}
+
+.slate[data-mood="results-teaser"] .slate-scene {
+  background: linear-gradient(135deg, var(--rt-bg-a) 0%, var(--rt-bg-b) 100%);
+}
+.slate[data-mood="results-teaser"] .aura { opacity: 0.16; }
+.slate[data-mood="results-teaser"] .scene-sweep { opacity: 0.1; }
+.slate[data-mood="results-teaser"] .silk { opacity: 0.18; }
+
+.rt-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.rt-aurora {
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(ellipse 46% 42% at 18% 24%, rgba(255, 120, 73, 0.24), transparent 68%),
+    radial-gradient(ellipse 44% 40% at 84% 26%, rgba(6, 182, 212, 0.2), transparent 68%),
+    radial-gradient(ellipse 46% 42% at 76% 86%, rgba(139, 92, 246, 0.22), transparent 68%),
+    radial-gradient(ellipse 44% 38% at 24% 88%, rgba(16, 185, 129, 0.18), transparent 68%);
+  animation: rt-aurora-shift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.slate[data-mood="results-teaser"]:not([data-theme="dark"]):not([data-theme="atmosphere"]):not(.dark-ground) .rt-aurora {
+  opacity: 0.65;
+}
+
+.rt-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.1px, transparent 1.1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 88%);
+  mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 88%);
+  opacity: 0.34;
+  animation: results-grid-drift 44s linear infinite;
+}
+
+.slate[data-mood="results-teaser"]:not([data-theme="dark"]):not([data-theme="atmosphere"]):not(.dark-ground) .rt-grid {
+  background-image: radial-gradient(rgba(30, 41, 59, 0.22) 1.1px, transparent 1.1px);
+  opacity: 0.28;
+}
+
+.rt-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1120px;
+  height: 1120px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transform: translate(-50%, -50%);
+  animation: results-orbit-breathe 18s ease-in-out infinite alternate;
+}
+
+.rt-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(255, 120, 73, 0.56);
+  border-left-color: rgba(6, 182, 212, 0.38);
+  animation: results-orbit-spin 28s linear infinite;
+}
+
+.rt-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 96px;
+  border-radius: 50%;
+  border: 1px dashed rgba(139, 92, 246, 0.24);
+  animation: results-orbit-spin 64s linear reverse infinite;
+}
+
+.rt-sparks {
+  position: absolute;
+  inset: 0;
+}
+.rt-sparks i {
+  position: absolute;
+  bottom: -4%;
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  border-radius: 50%;
+  background: var(--spark-color, #fbbf24);
+  box-shadow: 0 0 12px var(--spark-color, #fbbf24);
+  opacity: 0;
+  animation: results-spark-rise var(--dur, 20s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes rt-aurora-shift {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(4%, -1.5%, 0) scale(1.03); }
+}
+
+@keyframes rt-wave-dot {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.72; }
+  50% { transform: translateY(-5px) scale(1.26); opacity: 1; }
+}
+
+@keyframes rt-runner {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+.inactive-source .rt-aurora,
+.inactive-source .rt-grid,
+.inactive-source .rt-orbit,
+.inactive-source .rt-orbit::before,
+.inactive-source .rt-orbit::after,
+.inactive-source .rt-sparks i,
+.inactive-source .rt-wave i,
+.inactive-source .rt-clock-card::after,
+.pause-ambient .rt-aurora,
+.pause-ambient .rt-grid,
+.pause-ambient .rt-orbit,
+.pause-ambient .rt-orbit::before,
+.pause-ambient .rt-orbit::after,
+.pause-ambient .rt-sparks i,
+.pause-ambient .rt-wave i,
+.pause-ambient .rt-clock-card::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-aurora, .rt-grid, .rt-orbit, .rt-orbit::before, .rt-orbit::after,
+  .rt-sparks i, .rt-wave i, .rt-clock-card::after {
+    animation: none !important;
+  }
+  .rt-sparks i { opacity: 0 !important; }
+}
+
+
+/* Teaser title and live clock share one axis. Keep numerals stable while ticking. */
+.slate[data-mood="results-teaser"] .slate-align {
+  width: 1616px;
+  max-width: none;
+}
+.rt-shell .copy.line-clamp {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.rt-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-kerning: normal;
+  font-synthesis: none;
+  --rt-highlight: #ffba78;
+}
+.slate[data-mood="results-teaser"]:not(.dark-ground) .rt-shell { --rt-highlight: #a33c10; }
+.rt-eyebrow, .rt-wave-wrap {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: var(--paper);
+  font-weight: 630;
+  font-size: 26px;
+}
+.rt-eyebrow-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--rt-coral);
+  box-shadow: 0 0 0 7px rgba(255,120,73,.14);
+  border-radius: 50%;
+}
+.slate[data-mood="results-teaser"] .rt-shell h1.rt-title {
+  order: 0;
+  max-width: 1390px;
+  margin: 0;
+  font-size: var(--scene-title, 98px);
+  font-weight: 885;
+  line-height: 1.35;
+  color: var(--paper);
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.rt-rule {
+  width: 270px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--rt-coral), #ffd190, var(--rt-coral), transparent);
+}
+.slate .rt-shell .rt-subtitle {
+  margin: 0;
+  max-width: 1300px;
+  color: var(--quiet);
+  font-size: 34px;
+  font-weight: 550;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.rt-clock-card {
+  display: grid;
+  place-items: center;
+  margin-block: 8px 18px;
+  gap: 8px;
+}
+.rt-clock-label { font-size: 25px; font-weight: 680; color: var(--rt-highlight); }
+.rt-clock-card .timer { margin: 0; }
+.slate[data-mood="results-teaser"] .rt-clock-card .clock-value {
+  color: var(--paper);
+  font-size: 168px;
+  line-height: 1.1;
+  font-weight: 780;
+  letter-spacing: normal;
+}
+.slate[data-mood="results-teaser"] .rt-clock-card .clock-separator { color: var(--rt-highlight); }
+.rt-flow {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-block: 1px solid var(--rt-border);
+  background: var(--rt-surface);
+  border-radius: 18px;
+  padding: 28px 0;
+  box-shadow: 0 20px 60px rgba(0,0,0,.12);
+}
+.rt-step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-inline: 32px;
+  text-align: start;
+}
+.rt-step + .rt-step { border-inline-start: 1px solid var(--rt-border); }
+.rt-step-num {
+  color: var(--rt-highlight);
+  font-weight: 800;
+  font-size: 47px;
+  font-variant-numeric: tabular-nums;
+}
+.rt-step-copy { display:grid; gap: 6px; }
+.rt-step-title { font-size: 28px; line-height: 1.45; color: var(--paper); font-weight: 790; }
+.rt-step-sub { font-size: 22px; color: var(--quiet); font-weight: 480; line-height: 1.55; }
+.rt-wave-wrap { margin-block-start: 14px; font-size: 23px; color: var(--quiet); }
+.rt-wave { display:flex; gap: 5px; }
+.rt-wave i {
+  background: var(--dot-color);
+  width: 7px;
+  height: 19px;
+  border-radius: 5px;
+  animation: rt-wave-dot 3s ease-in-out var(--wave-delay) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-wave i { animation: none; }
+}

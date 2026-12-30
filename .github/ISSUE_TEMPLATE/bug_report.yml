@@ -1,0 +1,67 @@
+name: گزارش مشکل / Bug Report
+description: گزارش باگ، خطا یا رفتار غیرمنتظره در رایا استودیو
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        سپاس از گزارش شما! لطفاً جزئیات زیر را تا حد امکان دقیق وارد کنید تا سریع‌تر بررسی و برطرف شود.
+        Thanks for reporting! Please share the details below so we can reproduce and fix the issue quickly.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش مربوطه / Area
+      options:
+        - پخش زنده (Live Desk)
+        - استودیو پادکست (Podcast Studio)
+        - زیرنویس زندهٔ فارسی (TinyASR Captions)
+        - اتصال و رنگ دوربین OBS (OBS WebSocket Sync / Color)
+        - گرافیک و چیدمان (Graphics / Layout)
+        - ارائه و تله‌پرامپتر (Present / Teleprompter)
+        - پروژه‌ها و خروجی ZIP (Projects / Export)
+        - نصب‌کننده ویندوز (Installer / Desktop Shell)
+        - سایر (Other)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: نسخهٔ رایا استودیو / RAYA Studio Version
+      placeholder: "مثال: 0.17.0"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: نسخهٔ ویندوز و OBS / Windows & OBS Version
+      placeholder: "مثال: Windows 11 24H2 · OBS Studio 31.x · WebView2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید مشکل / Steps to Reproduce
+      placeholder: |
+        ۱. ...
+        ۲. ...
+        ۳. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: رفتار مورد انتظار / Expected Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: رفتار فعلی و متن خطا یا تصویر / Actual Behavior & Screenshots
+      description: در صورت امکان اسکرین‌شات یا لاگ مربوطه را ضمیمه کنید. (رمز OBS را هرگز درج نکنید.)

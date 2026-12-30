@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: راهنمای اپراتور (فارسی)
+    url: https://github.com/shahinzam101/RAYA-Studio/blob/main/docs/README-FA.txt
+    about: راهنمای راه‌اندازی روی لپ‌تاپ پخش، اتصال OBS و میان‌برها
+  - name: تاریخچهٔ تغییرات / Changelog
+    url: https://github.com/shahinzam101/RAYA-Studio/blob/main/docs/CHANGELOG.md
+    about: بررسی تغییرات نسخه‌ها و قابلیت‌های تازه
+  - name: مستندات فنی / Docs Index
+    url: https://github.com/shahinzam101/RAYA-Studio/blob/main/docs/README.md
+    about: معماری، قالب پروژه، سیستم تم و راهنمای توسعه
